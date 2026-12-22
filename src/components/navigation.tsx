@@ -8,6 +8,19 @@ export function Navigation({ name, logo }: { name: string; logo?: string }) {
   const path = usePathname();
   useEffect(() => setOpen(false), [path]);
   useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+  useEffect(() => {
     const fn = () => setScrolled(scrollY > 30);
     addEventListener("scroll", fn, { passive: true });
     return () => removeEventListener("scroll", fn);
@@ -38,6 +51,7 @@ export function Navigation({ name, logo }: { name: string; logo?: string }) {
         Let’s talk
       </Link>
       <button
+        type="button"
         className="menu-toggle"
         aria-label={open ? "Close navigation" : "Open navigation"}
         aria-expanded={open}
