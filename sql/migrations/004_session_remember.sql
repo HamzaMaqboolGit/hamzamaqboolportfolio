@@ -1,0 +1,2 @@
+ALTER TABLE `Session`
+  ADD COLUMN `remember` TINYINT(1) NOT NULL DEFAULT 1 AFTER `adminId`;

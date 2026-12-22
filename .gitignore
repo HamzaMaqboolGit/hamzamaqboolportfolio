@@ -1,0 +1,9 @@
+node_modules
+.next
+.env*
+!.env.example
+public/uploads
+*.tsbuildinfo
+output/qa
+.playwright-mcp
+admin-*.png

@@ -1,0 +1,11 @@
+INSERT INTO `Role` (`id`,`name`) VALUES ('role_owner','owner'),('role_admin','admin'),('role_editor','editor'),('role_viewer','viewer') ON DUPLICATE KEY UPDATE `name`=VALUES(`name`);
+INSERT INTO `Permission` (`id`,`key`,`description`) VALUES ('perm_overview','overview.view','View the dashboard'),('perm_content','content.edit','Edit website content'),('perm_projects','projects.manage','Manage projects and case studies'),('perm_media','media.manage','Upload and manage media'),('perm_messages','messages.manage','Review contact and booking messages'),('perm_settings','settings.manage','Manage global settings'),('perm_analytics','analytics.view','View analytics'),('perm_audit','audit.view','View audit history') ON DUPLICATE KEY UPDATE `description`=VALUES(`description`);
+INSERT INTO `RolePermission` (`roleId`,`permissionId`) SELECT 'role_owner',`id` FROM `Permission` ON DUPLICATE KEY UPDATE `permissionId`=`permissionId`;
+INSERT INTO `RolePermission` (`roleId`,`permissionId`) SELECT 'role_admin',`id` FROM `Permission` WHERE `key` <> 'audit.view' ON DUPLICATE KEY UPDATE `permissionId`=`permissionId`;
+INSERT INTO `EmailTemplate` (`id`,`key`,`name`,`subject`,`htmlBody`,`textBody`) VALUES
+('template_contact_reply','contact_reply','Contact reply','Re: {{subject}}','<p>Hi {{name}},</p><p>Thanks for reaching out. I’ll get back to you shortly.</p>','Hi {{name}},\n\nThanks for reaching out. I’ll get back to you shortly.'),
+('template_contact_confirmation','contact_confirmation','Contact confirmation','Thanks for your message','<p>Hi {{name}},</p><p>Your message has been received.</p>','Hi {{name}},\n\nYour message has been received.'),
+('template_admin_notification','admin_notification','Admin notification','New contact submission','<p>New message from {{name}} ({{email}}).</p>','New message from {{name}} ({{email}}).'),
+('template_spam_alert','spam_alert','Spam alert','Spam submission blocked','<p>A spam submission was blocked from {{email}}.</p>','A spam submission was blocked from {{email}}.'),
+('template_booking_response','booking_response','Booking response','Re: {{subject}}','<p>Hi {{name}},</p><p>Thanks for your booking request.</p>','Hi {{name}},\n\nThanks for your booking request.')
+ON DUPLICATE KEY UPDATE `name`=VALUES(`name`);
